@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg-main: #141519;
+  --color-bg-panel: #1e1f24;
+  --color-bg-inner: #0f1013;
+  --color-accent: #6366f1;
+  --color-accent-hover: #4f46e5;
+  --color-text-primary: #e2e8f0;
+  --color-text-secondary: #94a3b8;
+  --color-text-muted: #64748b;
+  
+  --shadow-raised: 4px 4px 10px rgba(0, 0, 0, 0.4), -2px -2px 8px rgba(255, 255, 255, 0.03), inset 1px 1px 1px rgba(255, 255, 255, 0.05);
+  --shadow-pressed: inset 2px 2px 6px rgba(0, 0, 0, 0.5), inset -1px -1px 4px rgba(255, 255, 255, 0.02);
+}
+
+/* Custom Soft UI Utilities */
+@utility panel-raised {
+  background-color: var(--color-bg-panel);
+  box-shadow: var(--shadow-raised);
+  border: 1px solid rgba(30, 41, 59, 0.5);
+  border-radius: 8px;
+}
+
+@utility panel-pressed {
+  background-color: var(--color-bg-inner);
+  box-shadow: var(--shadow-pressed);
+  border-radius: 8px;
+}
+
+@utility soft-button {
+  background-color: var(--color-bg-panel);
+  box-shadow: var(--shadow-raised);
+  border: 1px solid rgba(30, 41, 59, 0.5);
+  border-radius: 6px;
+  transition: all 0.2s ease-in-out;
+
+  &:hover {
+    background-color: rgba(30, 31, 38, 0.8);
+    border-color: rgba(99, 102, 241, 0.4);
+  }
+
+  &:active {
+    background-color: var(--color-bg-inner);
+    box-shadow: var(--shadow-pressed);
+    border-color: rgba(99, 102, 241, 0.2);
+  }
+}
+
+@utility soft-button-active {
+  background-color: var(--color-bg-inner);
+  box-shadow: var(--shadow-pressed);
+  border: 1px solid rgba(99, 102, 241, 0.3);
+}
+
+@utility custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-bg-panel) var(--color-bg-inner);
+}
+
+/* Custom Scrollbar Styles for Webkit */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: var(--color-bg-inner);
+  border-radius: 3px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--color-bg-panel);
+  border-radius: 3px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent);
+}
+
+/* Global Reset and Body Styles */
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background-color: var(--color-bg-main);
+  color: var(--color-text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  user-select: none;
+}
